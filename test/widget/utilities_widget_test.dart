@@ -8,6 +8,7 @@ import 'package:daily_zikr/core/theme/app_palettes.dart';
 import 'package:daily_zikr/features/calendar/presentation/hijri_calendar_screen.dart';
 import 'package:daily_zikr/features/learn/presentation/learn_hub_screen.dart';
 import 'package:daily_zikr/features/zakat/presentation/zakat_calculator_screen.dart';
+import 'package:drift/drift.dart' show DatabaseConnection, driftRuntimeOptions;
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -19,6 +20,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 void main() {
   setUpAll(() {
     GoogleFonts.config.allowRuntimeFetching = false;
+    driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
   });
 
   Widget wrapWithApp({
@@ -50,64 +52,101 @@ void main() {
       (WidgetTester tester) async {
     SharedPreferences.setMockInitialValues(<String, Object>{});
     final prefs = await SharedPreferences.getInstance();
-    final userDb = UserDatabase(NativeDatabase.memory());
-    addTearDown(() async => userDb.close());
-
-    await tester.pumpWidget(
-      wrapWithApp(
-        child: const ZakatCalculatorScreen(),
-        prefs: prefs,
-        userDb: userDb,
+    final userDb = UserDatabase(
+      DatabaseConnection(
+        NativeDatabase.memory(),
+        closeStreamsSynchronously: true,
       ),
     );
-    await tester.pumpAndSettle();
+    await userDb.userDao.getOrCreatePreferences();
 
-    await tester.enterText(
-      find.widgetWithText(TextField, 'Cash & Bank Balances'),
-      '10000',
-    );
-    await tester.pumpAndSettle();
+    try {
+      await tester.pumpWidget(
+        wrapWithApp(
+          child: const ZakatCalculatorScreen(),
+          prefs: prefs,
+          userDb: userDb,
+        ),
+      );
+      await tester.pumpAndSettle();
 
-    expect(find.text('USD 250.00'), findsOneWidget);
+      await tester.enterText(
+        find.widgetWithText(TextField, 'Cash & Bank Balances'),
+        '10000',
+      );
+      await tester.pumpAndSettle();
 
-    await tester.ensureVisible(find.text('Save Private Snapshot'));
-    await tester.tap(find.text('Save Private Snapshot'));
-    await tester.pumpAndSettle();
+      expect(find.text('USD 250.00'), findsOneWidget);
 
-    final snaps = await userDb.userDao.watchZakatSnapshots().first;
-    expect(snaps.length, 1);
-    expect(snaps.first.zakatDue, closeTo(250.0, 0.01));
+      await tester.scrollUntilVisible(
+        find.text('Save Private Snapshot'),
+        300.0,
+        scrollable: find
+            .descendant(
+              of: find.byType(ListView),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Save Private Snapshot'));
+      await tester.pumpAndSettle();
+
+      final snaps = await userDb.userDao.watchZakatSnapshots().first;
+      expect(snaps.length, 1);
+      expect(snaps.first.zakatDue, closeTo(250.0, 0.01));
+    } finally {
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump();
+      await userDb.close();
+    }
   });
 
   testWidgets('HijriCalendarScreen adjusts ±2 day offset cleanly',
       (WidgetTester tester) async {
     SharedPreferences.setMockInitialValues(<String, Object>{});
     final prefs = await SharedPreferences.getInstance();
-    final userDb = UserDatabase(NativeDatabase.memory());
-    addTearDown(() async => userDb.close());
-
-    await tester.pumpWidget(
-      wrapWithApp(
-        child: const HijriCalendarScreen(),
-        prefs: prefs,
-        userDb: userDb,
+    final userDb = UserDatabase(
+      DatabaseConnection(
+        NativeDatabase.memory(),
+        closeStreamsSynchronously: true,
       ),
     );
-    await tester.pumpAndSettle();
+    await userDb.userDao.getOrCreatePreferences();
 
-    expect(find.text('+0 day(s)'), findsOneWidget);
-    await tester.tap(find.byIcon(Icons.add_rounded));
-    await tester.pumpAndSettle();
+    try {
+      await tester.pumpWidget(
+        wrapWithApp(
+          child: const HijriCalendarScreen(),
+          prefs: prefs,
+          userDb: userDb,
+        ),
+      );
+      await tester.pumpAndSettle();
 
-    expect(find.text('+1 day(s)'), findsOneWidget);
+      expect(find.text('+0 day(s)'), findsOneWidget);
+      await tester.tap(find.byIcon(Icons.add_rounded));
+      await tester.pumpAndSettle();
+
+      expect(find.text('+1 day(s)'), findsOneWidget);
+    } finally {
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump();
+      await userDb.close();
+    }
   });
 
   testWidgets('LearnHubScreen opens lesson cards and marks completed',
       (WidgetTester tester) async {
     SharedPreferences.setMockInitialValues(<String, Object>{});
     final prefs = await SharedPreferences.getInstance();
-    final userDb = UserDatabase(NativeDatabase.memory());
-    addTearDown(() async => userDb.close());
+    final userDb = UserDatabase(
+      DatabaseConnection(
+        NativeDatabase.memory(),
+        closeStreamsSynchronously: true,
+      ),
+    );
+    await userDb.userDao.getOrCreatePreferences();
 
     const lesson = LearnLesson(
       id: 1,
@@ -117,30 +156,36 @@ void main() {
           '{"en":[{"title":"Step 1","body":"Intention"},{"title":"Step 2","body":"Wash hands"}]}',
     );
 
-    await tester.pumpWidget(
-      wrapWithApp(
-        child: const LearnHubScreen(),
-        prefs: prefs,
-        userDb: userDb,
-        extraOverrides: <Override>[
-          learnLessonsProvider
-              .overrideWith((Ref ref) async => const <LearnLesson>[lesson]),
-        ],
-      ),
-    );
-    await tester.pumpAndSettle();
+    try {
+      await tester.pumpWidget(
+        wrapWithApp(
+          child: const LearnHubScreen(),
+          prefs: prefs,
+          userDb: userDb,
+          extraOverrides: <Override>[
+            learnLessonsProvider
+                .overrideWith((Ref ref) async => const <LearnLesson>[lesson]),
+          ],
+        ),
+      );
+      await tester.pumpAndSettle();
 
-    await tester.tap(find.text('How to Perform Wudu'));
-    await tester.pumpAndSettle();
+      await tester.tap(find.text('How to Perform Wudu'));
+      await tester.pumpAndSettle();
 
-    expect(find.text('Step 1'), findsOneWidget);
-    await tester.tap(find.text('Next'));
-    await tester.pumpAndSettle();
+      expect(find.text('Step 1'), findsOneWidget);
+      await tester.tap(find.text('Next'));
+      await tester.pumpAndSettle();
 
-    expect(find.text('Step 2'), findsOneWidget);
-    await tester.tap(find.text('Mark Completed'));
-    await tester.pumpAndSettle();
+      expect(find.text('Step 2'), findsOneWidget);
+      await tester.tap(find.text('Mark Completed'));
+      await tester.pumpAndSettle();
 
-    expect(find.text('Completed'), findsOneWidget);
+      expect(find.text('Completed'), findsOneWidget);
+    } finally {
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump();
+      await userDb.close();
+    }
   });
 }

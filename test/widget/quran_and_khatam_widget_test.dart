@@ -9,6 +9,7 @@ import 'package:daily_zikr/features/khatam/presentation/khatam_planner_screen.da
 import 'package:daily_zikr/features/quran/domain/quran_models.dart';
 import 'package:daily_zikr/features/quran/presentation/mushaf_reader_screen.dart';
 import 'package:daily_zikr/features/quran/presentation/quran_providers.dart';
+import 'package:drift/drift.dart' show DatabaseConnection, driftRuntimeOptions;
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -20,6 +21,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 void main() {
   setUpAll(() {
     GoogleFonts.config.allowRuntimeFetching = false;
+    driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
   });
 
   Widget wrapWithApp({
@@ -51,37 +53,53 @@ void main() {
       (WidgetTester tester) async {
     SharedPreferences.setMockInitialValues(<String, Object>{});
     final prefs = await SharedPreferences.getInstance();
-    final userDb = UserDatabase(NativeDatabase.memory());
-    addTearDown(() async => userDb.close());
-
-    await tester.pumpWidget(
-      wrapWithApp(
-        child: const KhatamPlannerScreen(),
-        prefs: prefs,
-        userDb: userDb,
+    final userDb = UserDatabase(
+      DatabaseConnection(
+        NativeDatabase.memory(),
+        closeStreamsSynchronously: true,
       ),
     );
-    await tester.pumpAndSettle();
+    await userDb.userDao.getOrCreatePreferences();
 
-    expect(find.text('Set Your Khatam Goal'), findsOneWidget);
-    await tester.tap(find.text('Start Khatam Plan'));
-    await tester.pumpAndSettle();
+    try {
+      await tester.pumpWidget(
+        wrapWithApp(
+          child: const KhatamPlannerScreen(),
+          prefs: prefs,
+          userDb: userDb,
+        ),
+      );
+      await tester.pumpAndSettle();
 
-    expect(find.text("Today's Goal"), findsOneWidget);
-    expect(find.text('0 of 604 pages completed'), findsOneWidget);
+      expect(find.text('Set Your Khatam Goal'), findsOneWidget);
+      await tester.tap(find.text('Start Khatam Plan'));
+      await tester.pumpAndSettle();
 
-    await tester.tap(find.text('+1'));
-    await tester.pumpAndSettle();
+      expect(find.text("Today's Goal"), findsOneWidget);
+      expect(find.text('0 of 604 pages completed'), findsOneWidget);
 
-    expect(find.text('1 of 604 pages completed'), findsOneWidget);
+      await tester.tap(find.text('+1'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('1 of 604 pages completed'), findsOneWidget);
+    } finally {
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump();
+      await userDb.close();
+    }
   });
 
   testWidgets('MushafReaderScreen renders RTL page and opens Ayah sheet',
       (WidgetTester tester) async {
     SharedPreferences.setMockInitialValues(<String, Object>{});
     final prefs = await SharedPreferences.getInstance();
-    final userDb = UserDatabase(NativeDatabase.memory());
-    addTearDown(() async => userDb.close());
+    final userDb = UserDatabase(
+      DatabaseConnection(
+        NativeDatabase.memory(),
+        closeStreamsSynchronously: true,
+      ),
+    );
+    await userDb.userDao.getOrCreatePreferences();
 
     const fatihah = Surah(
       id: 1,
@@ -149,30 +167,37 @@ void main() {
       meaningByWordId: <int, String>{1: 'In (the) name'},
     );
 
-    await tester.pumpWidget(
-      wrapWithApp(
-        child: const MushafReaderScreen(initialPage: 1),
-        prefs: prefs,
-        userDb: userDb,
-        extraOverrides: <Override>[
-          mushafPageProvider((page: 1, editionId: 'en_sahih', wordLang: 'en'))
-              .overrideWith((Ref ref) async => sampleBundle),
-        ],
-      ),
-    );
-    await tester.pumpAndSettle();
+    try {
+      await tester.pumpWidget(
+        wrapWithApp(
+          child: const MushafReaderScreen(initialPage: 1),
+          prefs: prefs,
+          userDb: userDb,
+          extraOverrides: <Override>[
+            qarisListProvider.overrideWith((Ref ref) async => const <Qari>[]),
+            mushafPageProvider((page: 1, editionId: 'en_sahih', wordLang: 'en'))
+                .overrideWith((Ref ref) async => sampleBundle),
+          ],
+        ),
+      );
+      await tester.pumpAndSettle();
 
-    expect(find.text('Page 1'), findsOneWidget);
-    expect(find.text('1:1'), findsOneWidget);
+      expect(find.text('Page 1'), findsOneWidget);
+      expect(find.text('1:1'), findsOneWidget);
 
-    await tester.tap(find.text('1:1'));
-    await tester.pumpAndSettle();
+      await tester.tap(find.text('1:1'));
+      await tester.pumpAndSettle();
 
-    expect(
-      find.text(
-        'In the name of Allah, the Entirely Merciful, the Especially Merciful.',
-      ),
-      findsOneWidget,
-    );
+      expect(
+        find.text(
+          'In the name of Allah, the Entirely Merciful, the Especially Merciful.',
+        ),
+        findsOneWidget,
+      );
+    } finally {
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump();
+      await userDb.close();
+    }
   });
 }

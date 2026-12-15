@@ -9,6 +9,7 @@ import 'package:daily_zikr/features/adhkar/domain/adhkar_hadith_models.dart';
 import 'package:daily_zikr/features/adhkar/presentation/adhkar_deck_screen.dart';
 import 'package:daily_zikr/features/adhkar/presentation/adhkar_providers.dart';
 import 'package:daily_zikr/features/tasbeeh/presentation/tasbeeh_screen.dart';
+import 'package:drift/drift.dart' show DatabaseConnection, driftRuntimeOptions;
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -20,6 +21,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 void main() {
   setUpAll(() {
     GoogleFonts.config.allowRuntimeFetching = false;
+    driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
   });
 
   Widget wrapWithApp({
@@ -51,46 +53,73 @@ void main() {
       (WidgetTester tester) async {
     SharedPreferences.setMockInitialValues(<String, Object>{});
     final prefs = await SharedPreferences.getInstance();
-    final userDb = UserDatabase(NativeDatabase.memory());
-    addTearDown(() async => userDb.close());
-
-    await tester.pumpWidget(
-      wrapWithApp(
-        child: const TasbeehScreen(),
-        prefs: prefs,
-        userDb: userDb,
+    final userDb = UserDatabase(
+      DatabaseConnection(
+        NativeDatabase.memory(),
+        closeStreamsSynchronously: true,
       ),
     );
-    await tester.pumpAndSettle();
+    await userDb.userDao.getOrCreatePreferences();
 
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('/ 33'), findsOneWidget);
+    try {
+      await tester.pumpWidget(
+        wrapWithApp(
+          child: const TasbeehScreen(),
+          prefs: prefs,
+          userDb: userDb,
+        ),
+      );
+      await tester.pumpAndSettle();
 
-    await tester.tap(find.text('0'));
-    await tester.pump();
-    await tester.tap(find.text('1'));
-    await tester.pump();
+      expect(find.text('0'), findsOneWidget);
+      expect(find.text('/ 33'), findsOneWidget);
 
-    expect(find.text('2'), findsOneWidget);
+      await tester.tap(find.text('0'));
+      await tester.pump();
+      await tester.tap(find.text('1'));
+      await tester.pump();
 
-    await tester.tap(find.text('Save & Reset'));
-    await tester.pumpAndSettle();
+      expect(find.text('2'), findsOneWidget);
 
-    // Tap confirmation dialog Save & Reset
-    await tester.tap(find.text('Save & Reset').last);
-    await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(
+        find.text('Save & Reset'),
+        200.0,
+        scrollable: find
+            .descendant(
+              of: find.byType(ListView),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Save & Reset'));
+      await tester.pumpAndSettle();
 
-    final sessions = await userDb.userDao.watchTasbeehSessions().first;
-    expect(sessions.length, 1);
-    expect(sessions.first.countCompleted, 2);
+      // Tap confirmation dialog Save & Reset
+      await tester.tap(find.text('Save & Reset').last);
+      await tester.pumpAndSettle();
+
+      final sessions = await userDb.userDao.watchTasbeehSessions().first;
+      expect(sessions.length, 1);
+      expect(sessions.first.countCompleted, 2);
+    } finally {
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump();
+      await userDb.close();
+    }
   });
 
   testWidgets('AdhkarDeckScreen updates tap-to-count badge cleanly',
       (WidgetTester tester) async {
     SharedPreferences.setMockInitialValues(<String, Object>{});
     final prefs = await SharedPreferences.getInstance();
-    final userDb = UserDatabase(NativeDatabase.memory());
-    addTearDown(() async => userDb.close());
+    final userDb = UserDatabase(
+      DatabaseConnection(
+        NativeDatabase.memory(),
+        closeStreamsSynchronously: true,
+      ),
+    );
+    await userDb.userDao.getOrCreatePreferences();
 
     const cat = DuaCategory(
       id: 1,
@@ -115,27 +144,33 @@ void main() {
       translation: 'Allah is sufficient for me.',
     );
 
-    await tester.pumpWidget(
-      wrapWithApp(
-        child: const AdhkarDeckScreen(categoryId: 1, title: 'Morning Adhkar'),
-        prefs: prefs,
-        userDb: userDb,
-        extraOverrides: <Override>[
-          categoryDuasProvider((categoryId: 1, langCode: 'en'))
-              .overrideWith((Ref ref) async => const <LocalizedDuaItem>[item]),
-        ],
-      ),
-    );
-    await tester.pumpAndSettle();
+    try {
+      await tester.pumpWidget(
+        wrapWithApp(
+          child: const AdhkarDeckScreen(categoryId: 1, title: 'Morning Adhkar'),
+          prefs: prefs,
+          userDb: userDb,
+          extraOverrides: <Override>[
+            categoryDuasProvider((categoryId: 1, langCode: 'en'))
+                .overrideWith((Ref ref) async => const <LocalizedDuaItem>[item]),
+          ],
+        ),
+      );
+      await tester.pumpAndSettle();
 
-    expect(find.text('0 / 2'), findsOneWidget);
+      expect(find.text('0 / 2'), findsOneWidget);
 
-    await tester.tap(find.text('Reliance on Allah'));
-    await tester.pumpAndSettle();
-    expect(find.text('1 / 2'), findsOneWidget);
+      await tester.tap(find.text('Reliance on Allah'));
+      await tester.pumpAndSettle();
+      expect(find.text('1 / 2'), findsOneWidget);
 
-    await tester.tap(find.text('Reliance on Allah'));
-    await tester.pumpAndSettle();
-    expect(find.text('Completed'), findsOneWidget);
+      await tester.tap(find.text('Reliance on Allah'));
+      await tester.pumpAndSettle();
+      expect(find.text('Completed'), findsOneWidget);
+    } finally {
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump();
+      await userDb.close();
+    }
   });
 }
