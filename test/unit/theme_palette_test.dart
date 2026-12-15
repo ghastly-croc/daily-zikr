@@ -1,8 +1,13 @@
 import 'package:daily_zikr/core/theme/app_palettes.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 void main() {
+  setUpAll(() {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    GoogleFonts.config.allowRuntimeFetching = false;
+  });
   group('AppPalettes (5 palettes × 2 modes = 10 theme variants)', () {
     test('builds all 10 theme variants with distinct light/dark polarity', () {
       var variantCount = 0;

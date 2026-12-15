@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:home_widget/home_widget.dart';
+import 'package:intl/date_symbol_data_local.dart';
 import 'package:intl/intl.dart';
 import '../../../features/calendar/domain/hijri_calendar_service.dart';
 import '../../../features/prayer/data/prayer_calculation_service.dart';
@@ -44,7 +45,9 @@ class PrayerWidgetBridge {
       now: now,
     );
 
-    final fmt = DateFormat.jm(localeCode);
+    final fmt = DateFormat.localeExists(localeCode)
+        ? DateFormat.jm(localeCode)
+        : DateFormat.jm();
     final hijriToday =
         HijriCalendarService.adjustedHijri(now, offsetDays: hijriOffsetDays);
 
@@ -72,6 +75,7 @@ class PrayerWidgetBridge {
     required String Function(PrayerId prayer) prayerLabelBuilder,
   }) async {
     if (kIsWeb) return;
+    await initializeDateFormatting(localeCode);
     final payload = buildWidgetPayload(
       settings: settings,
       now: DateTime.now(),

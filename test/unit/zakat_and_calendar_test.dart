@@ -6,8 +6,13 @@ import 'package:daily_zikr/features/prayer/domain/prayer_models.dart';
 import 'package:daily_zikr/features/zakat/domain/zakat_calculator_service.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/date_symbol_data_local.dart';
 
 void main() {
+  setUpAll(() async {
+    await initializeDateFormatting('en');
+  });
+
   group('ZakatCalculatorService', () {
     test('calculates 2.5% Zakat accurately when above silver Nisab', () {
       final result = ZakatCalculatorService.calculate(
