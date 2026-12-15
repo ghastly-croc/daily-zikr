@@ -1,0 +1,15 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Strictly user-scoped private worship data; zero public or cross-user reads.
+    match /users/{userId}/{document=**} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // Default deny for all other paths.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

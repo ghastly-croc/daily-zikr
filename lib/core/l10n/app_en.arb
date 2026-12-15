@@ -1,0 +1,439 @@
+{
+  "@@locale": "en",
+  "appName": "Daily Zikr",
+  "@appName": {
+    "description": "Application display name"
+  },
+  "tagline": "Calm, private daily worship companion",
+  "navHome": "Home",
+  "navQuran": "Qur'an",
+  "navPrayer": "Prayer",
+  "navAdhkar": "Adhkar",
+  "navMore": "More",
+  "onboardingWelcomeTitle": "Peace be upon you",
+  "onboardingWelcomeSubtitle": "A quiet, distraction-free companion for your daily prayers, Qur'an reading, and remembrance.",
+  "onboardingLanguageTitle": "Choose your language",
+  "onboardingLanguageSubtitle": "Arabic and Urdu automatically switch the interface to Right-to-Left layout.",
+  "onboardingThemeTitle": "Pick a calm palette",
+  "onboardingThemeSubtitle": "You can switch between all 5 color palettes and light or dark mode anytime.",
+  "onboardingPrivacyTitle": "Private & offline by default",
+  "onboardingPrivacyBody": "Your prayer logs, Qada counts, bookmarks, and Khatam progress stay strictly on your device. No account is required.",
+  "onboardingPrivacyPointOffline": "Works 100% offline without sign-in",
+  "onboardingPrivacyPointPrivate": "Prayer and Qada logs are never shared",
+  "onboardingPrivacyPointSacred": "No ads ever interrupt Qur'an, Prayer, or Tasbeeh",
+  "onboardingContinue": "Continue",
+  "onboardingGetStarted": "Enter Daily Zikr",
+  "onboardingStepOf": "Step {current} of {total}",
+  "@onboardingStepOf": {
+    "placeholders": {
+      "current": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "homeGreeting": "Assalamu Alaikum",
+  "homeContinueReading": "Continue where you left off",
+  "homeSurahAyahPage": "{surah} · Ayah {ayah} · Page {page}",
+  "@homeSurahAyahPage": {
+    "placeholders": {
+      "surah": { "type": "String" },
+      "ayah": { "type": "int" },
+      "page": { "type": "int" }
+    }
+  },
+  "homeNextPrayerTitle": "Prayer & Qibla",
+  "homeKhatamTitle": "Khatam Planner",
+  "homeAdhkarTitle": "Daily Adhkar",
+  "homeQuickActions": "Daily Essentials",
+  "homeLocalPrivateBadge": "Stored locally & privately",
+  "phaseUpcomingBadge": "Coming in Phase {phase}",
+  "@phaseUpcomingBadge": {
+    "placeholders": {
+      "phase": { "type": "int" }
+    }
+  },
+  "quranOverviewSubtitle": "Full 604-page Madani Mushaf, word-by-word meanings, synchronized audio, and Khatam pacing.",
+  "quranSeedSurahPreview": "Seeded Surah index ready ({count} Surahs loaded offline)",
+  "@quranSeedSurahPreview": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "prayerOverviewSubtitle": "Offline astronomical prayer schedules, Azan alerts, Qibla compass, and private Qada tracker.",
+  "adhkarOverviewSubtitle": "Morning & Evening Adhkar, mood-based Duas, tactile Tasbeeh counter, and Hadith library.",
+  "moreUtilitiesTitle": "Utilities & Settings",
+  "moreCalendarTitle": "Hijri Calendar",
+  "moreZakatTitle": "Zakat Calculator",
+  "moreLearnTitle": "Learn Essentials",
+  "moreSettingsTitle": "App Settings",
+  "settingsTitle": "Settings",
+  "settingsAppearance": "Appearance & Themes",
+  "settingsLanguage": "Language & Layout",
+  "settingsPrivacy": "Privacy & Local Data",
+  "settingsPlusTitle": "Daily Zikr Plus",
+  "settingsPlusSubtitle": "Ad-free support & cross-device restore (Phase 6)",
+  "settingsPaletteTitle": "Color Palette",
+  "settingsThemeModeTitle": "Brightness Mode",
+  "themeModeSystem": "System",
+  "themeModeLight": "Light",
+  "themeModeDark": "Dark",
+  "paletteMadinahDawn": "Madinah Dawn",
+  "paletteAndalusianSlate": "Andalusian Slate",
+  "paletteQudsOlive": "Quds Olive",
+  "paletteFajrMist": "Fajr Mist",
+  "paletteKiswahNoir": "Kiswah Noir",
+  "rtlActiveLabel": "RTL layout active",
+  "ltrActiveLabel": "LTR layout active",
+  "privacyScreenTitle": "Privacy & Local Storage",
+  "privacyStatusOffline": "Local-first storage active",
+  "privacyCloudSyncTitle": "Optional Cloud Backup",
+  "privacyCloudSyncSubtitle": "User-scoped encrypted cloud backup arrives in Phase 6 and remains strictly opt-in.",
+  "privacyResetTitle": "Reset Personal Worship Logs",
+  "privacyResetSubtitle": "Clears local prayer logs, Qada counts, bookmarks, and preferences on this device.",
+  "privacyResetConfirmTitle": "Reset local data?",
+  "privacyResetConfirmBody": "This permanently clears your local prayer logs, Qada counts, bookmarks, and settings on this device.",
+  "privacyResetConfirmAction": "Reset Data",
+  "cancelAction": "Cancel",
+  "privacyResetDone": "Local worship data has been reset.",
+  "qadaSummaryLabel": "Private Qada Balance",
+  "totalCountLabel": "{count} total",
+  "@totalCountLabel": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "languageChangedNotice": "Language updated",
+  "prayerFajr": "Fajr",
+  "prayerSunrise": "Sunrise",
+  "prayerDhuhr": "Dhuhr",
+  "prayerAsr": "Asr",
+  "prayerMaghrib": "Maghrib",
+  "prayerIsha": "Isha",
+  "nextPrayerLabel": "Next Prayer",
+  "nextPrayerIn": "in {countdown}",
+  "@nextPrayerIn": {
+    "placeholders": {
+      "countdown": { "type": "String" }
+    }
+  },
+  "prayerScheduleTitle": "Today's Schedule",
+  "prayerTrackerTitle": "Prayer Tracker",
+  "prayerStatusOnTime": "On Time",
+  "prayerStatusLate": "Late",
+  "prayerStatusMissed": "Missed",
+  "prayerStatusUnlogged": "Unlogged",
+  "locationUsingGps": "GPS",
+  "locationManualCity": "City",
+  "locationDetectGps": "Detect via GPS",
+  "locationSearchCityHint": "Search city offline...",
+  "locationNotSetPrompt": "Set your location via GPS or city search to compute local prayer times and Qibla.",
+  "locationPermissionError": "Location unavailable. Please select your city manually below.",
+  "locationDetecting": "Detecting location...",
+  "locationSelectTitle": "Prayer Location",
+  "calcMethodTitle": "Calculation Method",
+  "calcMethodMwl": "Muslim World League (MWL)",
+  "calcMethodIsna": "ISNA (North America)",
+  "calcMethodUmmAlQura": "Umm al-Qura (Makkah)",
+  "calcMethodEgyptian": "Egyptian General Authority",
+  "calcMethodKarachi": "University of Islamic Sciences, Karachi",
+  "calcMethodDiyanet": "Diyanet (Turkey)",
+  "calcMethodJakim": "JAKIM / Singapore / MUIS",
+  "calcMethodDubai": "Dubai",
+  "calcMethodTehran": "Tehran",
+  "calcMethodMoonsighting": "Moonsighting Committee",
+  "asrMethodTitle": "Asr Juristic Method",
+  "asrMethodStandard": "Standard (Shafi / Maliki / Hanbali)",
+  "asrMethodHanafi": "Hanafi",
+  "highLatTitle": "High Latitude Adjustment",
+  "highLatMiddleOfNight": "Middle of the Night",
+  "highLatSeventhOfNight": "One-Seventh of the Night",
+  "highLatTwilightAngle": "Twilight Angle",
+  "notifySettingsTitle": "Azan & Alert Settings",
+  "notifyModeFullAzan": "Full Azan",
+  "notifyModeShortAlert": "Short Alert",
+  "notifyModeSilent": "Silent",
+  "notifyModeOff": "Off",
+  "notifyPreReminder": "Pre-prayer reminder",
+  "notifyPreReminderMinutes": "{minutes} min before",
+  "@notifyPreReminderMinutes": {
+    "placeholders": {
+      "minutes": { "type": "int" }
+    }
+  },
+  "notifyPreReminderOff": "None",
+  "notifyTestAzanAudio": "Preview Azan Audio",
+  "notifyStopAudio": "Stop Preview",
+  "notifyScheduledNotice": "{count} prayer alerts scheduled offline",
+  "@notifyScheduledNotice": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "qiblaTitle": "Qibla Compass",
+  "qiblaBearingLabel": "Kaaba Bearing",
+  "qiblaAlignedLabel": "Facing the Qibla",
+  "qiblaRotateHint": "Rotate slowly to align the needle with the Kaaba marker",
+  "qiblaCalibrationNeeded": "Low compass accuracy detected",
+  "qiblaCalibrationInstructions": "Move your phone slowly in a figure-8 motion away from metal or magnets.",
+  "qiblaSensorUnavailable": "Compass sensor unavailable on this device. Use the calculated true-north bearing below.",
+  "qiblaDegreesValue": "{degrees}°",
+  "@qiblaDegreesValue": {
+    "placeholders": {
+      "degrees": { "type": "String" }
+    }
+  },
+  "qadaTrackerTitle": "Prayer Tracker & Qada",
+  "qadaTrackerSubtitle": "Private log stored locally on this device",
+  "qadaRemainingLabel": "Remaining",
+  "qadaCompletedLabel": "Completed: {count}",
+  "@qadaCompletedLabel": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "qadaCompleteOne": "Prayed 1 Qada",
+  "qadaAddOne": "+1 Missed",
+  "qadaAutoTrackedHint": "Marking a prayer as Missed updates your private Qada balance automatically.",
+  "prayerSettingsTitle": "Prayer & Azan Settings",
+  "prayerOpenQibla": "Qibla",
+  "prayerOpenQada": "Tracker & Qada",
+  "quranMushafMode": "Mushaf",
+  "quranVerseMode": "Verse by Verse",
+  "quranPageLabel": "Page {page}",
+  "@quranPageLabel": {
+    "placeholders": {
+      "page": { "type": "int" }
+    }
+  },
+  "quranJuzLabel": "Juz {juz}",
+  "@quranJuzLabel": {
+    "placeholders": {
+      "juz": { "type": "int" }
+    }
+  },
+  "quranSurahSubtitle": "{count} Ayahs · Page {page}",
+  "@quranSurahSubtitle": {
+    "placeholders": {
+      "count": { "type": "int" },
+      "page": { "type": "int" }
+    }
+  },
+  "quranSearchHint": "Search Qur'an or translation...",
+  "quranWordByWordToggle": "Word-by-Word",
+  "quranTranslationLabel": "Translation",
+  "quranFontSizeLabel": "Arabic Text Size",
+  "quranWordRootLabel": "Root",
+  "quranWordMeaningLabel": "Meaning",
+  "quranJumpToSurah": "Surahs",
+  "quranJumpToJuz": "Juz",
+  "quranBookmarksTitle": "Bookmarks",
+  "quranAddBookmark": "Bookmark",
+  "quranRemoveBookmark": "Remove Bookmark",
+  "quranBookmarkAdded": "Bookmark saved",
+  "quranNoBookmarks": "No bookmarks yet. Tap an ayah to bookmark it.",
+  "quranContinueReadingButton": "Resume",
+  "quranAudioReciterLabel": "Reciter (Qari)",
+  "quranAudioPlaySurah": "Play Surah",
+  "quranAudioPause": "Pause",
+  "quranAudioResume": "Resume",
+  "quranAudioSpeed": "Speed",
+  "quranAudioRepeatAyah": "Repeat Ayah",
+  "quranAudioDownload": "Download Offline",
+  "quranAudioDownloaded": "Available offline",
+  "quranAudioDownloading": "Downloading {progress}%",
+  "@quranAudioDownloading": {
+    "placeholders": {
+      "progress": { "type": "int" }
+    }
+  },
+  "quranAudioDeleteOffline": "Delete offline file",
+  "quranAudioError": "Audio unavailable. Check internet or download for offline listening.",
+  "khatamTitle": "Khatam Planner",
+  "khatamSetupTitle": "Set Your Khatam Goal",
+  "khatamPreset30Days": "30 Days",
+  "khatamPresetRamadan": "Ramadan",
+  "khatamPresetCustom": "Custom Date",
+  "khatamTargetDateLabel": "Target completion date",
+  "khatamCreatePlan": "Start Khatam Plan",
+  "khatamTodayTarget": "Today's Goal",
+  "khatamPageRange": "Pages {start}–{end}",
+  "@khatamPageRange": {
+    "placeholders": {
+      "start": { "type": "int" },
+      "end": { "type": "int" }
+    }
+  },
+  "khatamPagesPerDay": "{pages} pages / day",
+  "@khatamPagesPerDay": {
+    "placeholders": {
+      "pages": { "type": "int" }
+    }
+  },
+  "khatamProgressSummary": "{read} of 604 pages completed",
+  "@khatamProgressSummary": {
+    "placeholders": {
+      "read": { "type": "int" }
+    }
+  },
+  "khatamAheadBy": "{pages} pages ahead of pace",
+  "@khatamAheadBy": {
+    "placeholders": {
+      "pages": { "type": "int" }
+    }
+  },
+  "khatamBehindBy": "{pages} pages behind · daily goal adjusted",
+  "@khatamBehindBy": {
+    "placeholders": {
+      "pages": { "type": "int" }
+    }
+  },
+  "khatamOnTrack": "Right on schedule",
+  "khatamSyncWithReader": "Sync to Page {page}",
+  "@khatamSyncWithReader": {
+    "placeholders": {
+      "page": { "type": "int" }
+    }
+  },
+  "khatamCompletedTitle": "Khatam Completed",
+  "khatamResetPlan": "Start New Plan",
+  "adhkarMorning": "Morning Adhkar",
+  "adhkarEvening": "Evening Adhkar",
+  "adhkarPostSalah": "After Salah",
+  "adhkarDailyTab": "Daily Duas",
+  "adhkarMoodTab": "How You Feel",
+  "adhkarMoodPrompt": "Duas for how you feel",
+  "moodAnxious": "Anxious",
+  "moodGrateful": "Grateful",
+  "moodSad": "Sad",
+  "moodForgiveness": "Seeking Forgiveness",
+  "moodHopeful": "Hopeful",
+  "duaCatWaking": "Waking Up",
+  "duaCatEating": "Eating & Drinking",
+  "duaCatTravel": "Travel",
+  "duaCatMosque": "Entering Mosque",
+  "adhkarTapToCount": "Tap to count",
+  "adhkarCompletedBadge": "Completed",
+  "adhkarResetCounter": "Reset count",
+  "tasbeehTitle": "Tasbeeh Counter",
+  "tasbeehTapInstruction": "Tap anywhere in the circle to count",
+  "tasbeehResetTitle": "Reset counter?",
+  "tasbeehResetConfirm": "Save current count to history or clear back to zero?",
+  "tasbeehResetAction": "Reset",
+  "tasbeehTargetLabel": "Target",
+  "tasbeehCustomTarget": "Custom Target",
+  "tasbeehAddCustom": "Add Custom Dhikr",
+  "tasbeehPhraseLabel": "Arabic / Transliteration",
+  "tasbeehMeaningLabel": "Meaning",
+  "tasbeehHistoryTitle": "Recent Sessions",
+  "tasbeehNoHistory": "No completed Tasbeeh sessions yet.",
+  "tasbeehSaveSession": "Save & Reset",
+  "tasbeehSessionSaved": "Tasbeeh session saved",
+  "tasbeehHapticsLabel": "Haptic feedback",
+  "hadithTitle": "Hadith Library",
+  "hadithSearchHint": "Search authentic Hadiths...",
+  "hadithAllCollections": "All",
+  "hadithCollectionNawawi": "40 Nawawi",
+  "hadithCollectionQudsi": "Hadith Qudsi",
+  "hadithSavedOnly": "Saved",
+  "hadithShareAction": "Share",
+  "hadithNoResults": "No matching Hadiths found.",
+  "calendarTitle": "Hijri Calendar",
+  "calendarOffsetLabel": "Hijri Day Offset",
+  "calendarOffsetValue": "{days} day(s)",
+  "@calendarOffsetValue": {
+    "placeholders": {
+      "days": { "type": "String" }
+    }
+  },
+  "calendarWhiteDaysBadge": "White Days (13–15)",
+  "calendarUpcomingEvents": "Key Islamic Dates",
+  "eventMuharram1": "Islamic New Year (1 Muharram)",
+  "eventAshura": "Day of Ashura (10 Muharram)",
+  "eventRamadan1": "First of Ramadan",
+  "eventLaylatAlQadr": "Laylat al-Qadr Nights (Odd Nights)",
+  "eventEidAlFitr": "Eid al-Fitr (1 Shawwal)",
+  "eventArafah": "Day of Arafah (9 Dhul-Hijjah)",
+  "eventEidAlAdha": "Eid al-Adha (10 Dhul-Hijjah)",
+  "zakatTitle": "Zakat Calculator",
+  "zakatCurrencyLabel": "Currency",
+  "zakatNisabBasisLabel": "Nisab Threshold Basis",
+  "zakatNisabGold": "Gold (87.48g)",
+  "zakatNisabSilver": "Silver (612.36g)",
+  "zakatGoldPricePerGram": "Gold price / gram",
+  "zakatSilverPricePerGram": "Silver price / gram",
+  "zakatCashLabel": "Cash & Bank Balances",
+  "zakatGoldGramsLabel": "Gold Owned (grams)",
+  "zakatSilverGramsLabel": "Silver Owned (grams)",
+  "zakatInvestmentsLabel": "Investments & Stocks",
+  "zakatBusinessAssetsLabel": "Business Inventory & Receivables",
+  "zakatLiabilitiesLabel": "Deductible Short-Term Liabilities",
+  "zakatNisabThresholdLabel": "Nisab Threshold",
+  "zakatNetWealthLabel": "Net Zakatable Wealth",
+  "zakatDueLabel": "Total Zakat Due (2.5%)",
+  "zakatEligibleBadge": "Above Nisab · Zakat Due",
+  "zakatBelowNisabBadge": "Below Nisab · No Zakat Due",
+  "zakatSaveSnapshot": "Save Private Snapshot",
+  "zakatSnapshotSaved": "Zakat snapshot saved locally",
+  "zakatHistoryTitle": "Saved Snapshots",
+  "zakatNoHistory": "No saved Zakat snapshots yet.",
+  "learnTitle": "Learn Essentials",
+  "learnTopicWudu": "How to Perform Wudu",
+  "learnTopicSalah": "Salah Basics",
+  "learnTopicPillars": "Five Pillars of Islam",
+  "learnTopicTajweed": "Tajweed Essentials",
+  "learnCompletedBadge": "Completed",
+  "learnStepProgress": "Card {current} of {total}",
+  "@learnStepProgress": {
+    "placeholders": {
+      "current": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "learnMarkCompleted": "Mark Completed",
+  "learnNextCard": "Next",
+  "learnPrevCard": "Previous",
+  "widgetTitle": "Home-Screen Widgets",
+  "widgetSyncActiveLabel": "Home-screen widget data synced",
+  "plusActiveBadge": "Plus Active",
+  "plusHeadline": "Support Daily Zikr & Go Ad-Free",
+  "plusSubtitle": "Remove all non-sacred footer banners immediately and restore across your devices.",
+  "plusFeatureNoAds": "Removes all banner ads across the entire app",
+  "plusFeatureCrossDevice": "Restores automatically across Android & iOS",
+  "plusFeatureSupport": "Supports ongoing Qur'an & offline worship development",
+  "plusRestoreAction": "Restore Purchases",
+  "plusRestoredSuccess": "Daily Zikr Plus restored!",
+  "plusNotConfiguredNote": "Store billing keys are not attached in this local dev build.",
+  "plusBuyAction": "Upgrade to Plus",
+  "syncSignInTitle": "Sign In for Optional Backup",
+  "syncCreateAccount": "Create new account",
+  "syncEmailLabel": "Email",
+  "syncPasswordLabel": "Password",
+  "syncSignInButton": "Sign In",
+  "syncSignUpButton": "Create Account",
+  "syncSignOutButton": "Sign Out",
+  "syncNowButton": "Sync Now",
+  "syncEncryptLabel": "Encrypt Sensitive Worship Logs",
+  "syncEncryptSubtitle": "Uses client-side AES-256-GCM encryption for prayer logs, Qada, Khatam, and Zakat before upload.",
+  "syncBackupKeyTitle": "Recovery Encryption Key",
+  "syncBackupKeyCopy": "Copy Backup Key",
+  "syncBackupKeyCopied": "Backup key copied to clipboard",
+  "syncBackupKeyImport": "Import Key",
+  "syncPendingCount": "{count} queued local change(s)",
+  "@syncPendingCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "syncSuccessNotice": "Synced: {pushed} uploaded, {pulled} updated",
+  "@syncSuccessNotice": {
+    "placeholders": {
+      "pushed": { "type": "int" },
+      "pulled": { "type": "int" }
+    }
+  },
+  "syncSignedInAs": "Signed in as {email}",
+  "@syncSignedInAs": {
+    "placeholders": {
+      "email": { "type": "String" }
+    }
+  }
+}

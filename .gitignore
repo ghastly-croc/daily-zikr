@@ -1,0 +1,31 @@
+# Flutter / Dart build artifacts
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-preload-cache/
+.pub/
+build/
+*.iml
+*.ipr
+*.iws
+.idea/
+.vscode/
+
+# Generated files (regenerate via `flutter pub get` and `dart run build_runner build`)
+*.g.dart
+lib/core/l10n/app_localizations*.dart
+
+# Secrets & environment
+.env
+google-services.json
+GoogleService-Info.plist
+
+# Build & generated cache
+tools/content_builder/cache/
+__pycache__/
+*.pyc
+
+# OS files
+.DS_Store
+Thumbs.db
