@@ -85,6 +85,18 @@ void main() {
       expect(find.text('London, GB'), findsOneWidget);
       expect(find.text("Today's Schedule"), findsOneWidget);
       expect(find.text('Fajr'), findsWidgets);
+
+      await tester.scrollUntilVisible(
+        find.text('Maghrib'),
+        200.0,
+        scrollable: find
+            .descendant(
+              of: find.byType(ListView),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      );
+      await tester.pumpAndSettle();
       expect(find.text('Maghrib'), findsWidgets);
     } finally {
       await tester.pumpWidget(const SizedBox.shrink());
@@ -118,7 +130,12 @@ void main() {
       await tester.tap(find.text('Missed').first);
       await tester.pumpAndSettle();
 
-      expect(await userDb.userDao.watchTotalQadaRemaining().first, 1);
+      final counters = await userDb.select(userDb.qadaCounters).get();
+      final totalRemaining = counters.fold<int>(
+        0,
+        (int sum, QadaCounter row) => sum + row.remainingCount,
+      );
+      expect(totalRemaining, 1);
     } finally {
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pump();
@@ -164,6 +181,17 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Low compass accuracy detected'), findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.text('Facing the Qibla'),
+        150.0,
+        scrollable: find
+            .descendant(
+              of: find.byType(ListView),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      );
+      await tester.pumpAndSettle();
       expect(find.text('Facing the Qibla'), findsOneWidget);
     } finally {
       await compassController.close();

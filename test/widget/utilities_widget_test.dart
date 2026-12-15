@@ -58,9 +58,7 @@ void main() {
         closeStreamsSynchronously: true,
       ),
     );
-    debugPrint('[ZAKAT] 1 before getOrCreatePreferences');
     await userDb.userDao.getOrCreatePreferences();
-    debugPrint('[ZAKAT] 2 after getOrCreatePreferences');
 
     try {
       await tester.pumpWidget(
@@ -70,16 +68,13 @@ void main() {
           userDb: userDb,
         ),
       );
-      debugPrint('[ZAKAT] 3 after pumpWidget');
       await tester.pumpAndSettle();
-      debugPrint('[ZAKAT] 4 after settle 1');
 
       await tester.enterText(
         find.widgetWithText(TextField, 'Cash & Bank Balances'),
         '10000',
       );
       await tester.pumpAndSettle();
-      debugPrint('[ZAKAT] 5 after enterText');
 
       expect(find.text('USD 250.00'), findsOneWidget);
 
@@ -93,24 +88,17 @@ void main() {
             )
             .first,
       );
-      debugPrint('[ZAKAT] 6 after scrollUntilVisible');
       await tester.pumpAndSettle();
       await tester.tap(find.text('Save Private Snapshot'));
       await tester.pumpAndSettle();
-      debugPrint('[ZAKAT] 7 after tap Save');
 
-      final snaps = await userDb.userDao.watchZakatSnapshots().first;
-      debugPrint('[ZAKAT] 8 after watchZakatSnapshots');
+      final snaps = await userDb.select(userDb.zakatSnapshots).get();
       expect(snaps.length, 1);
       expect(snaps.first.zakatDue, closeTo(250.0, 0.01));
     } finally {
-      debugPrint('[ZAKAT] 9a finally unmount');
       await tester.pumpWidget(const SizedBox.shrink());
-      debugPrint('[ZAKAT] 9b after pumpWidget');
       await tester.pump();
-      debugPrint('[ZAKAT] 9c after pump');
       await userDb.close();
-      debugPrint('[ZAKAT] 10 finally closed');
     }
   });
 

@@ -99,7 +99,7 @@ void main() {
       await tester.tap(find.text('Save & Reset').last);
       await tester.pumpAndSettle();
 
-      final sessions = await userDb.userDao.watchTasbeehSessions().first;
+      final sessions = await userDb.select(userDb.tasbeehSessions).get();
       expect(sessions.length, 1);
       expect(sessions.first.countCompleted, 2);
     } finally {
