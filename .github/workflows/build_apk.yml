@@ -71,7 +71,8 @@ jobs:
       - name: Static analysis & unit/widget tests
         run: |
           flutter analyze --no-fatal-infos
-          flutter test --reporter expanded --timeout 30s
+          flutter test test/unit --reporter expanded --timeout 30s
+          timeout 120s flutter test test/widget --concurrency=1 --reporter expanded --timeout 20s
 
       - name: Build Android APK
         env:
