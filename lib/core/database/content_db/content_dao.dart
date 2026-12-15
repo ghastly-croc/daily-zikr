@@ -528,6 +528,12 @@ class ContentDao extends DatabaseAccessor<ContentDatabase>
           .get();
     }
 
+    final terms = sanitized
+        .split(RegExp(r'\s+'))
+        .where((String t) => t.isNotEmpty)
+        .map((String t) => '$t*')
+        .join(' ');
+
     final rows = await customSelect(
       'SELECT wc.* FROM world_cities wc '
       'INNER JOIN cities_fts cf ON cf.rowid = wc.id '
@@ -535,13 +541,34 @@ class ContentDao extends DatabaseAccessor<ContentDatabase>
       'ORDER BY wc.population DESC '
       'LIMIT ?',
       variables: <Variable<Object>>[
-        Variable.withString('$sanitized*'),
+        Variable.withString(terms),
         Variable.withInt(limit),
       ],
       readsFrom: <ResultSetImplementation<dynamic, dynamic>>{worldCities},
     ).get();
 
-    return rows.map(_mapWorldCity).toList(growable: false);
+    if (rows.isNotEmpty) {
+      return rows.map(_mapWorldCity).toList(growable: false);
+    }
+
+    final likePattern = '%$sanitized%';
+    final fallbackRows = await customSelect(
+      'SELECT * FROM world_cities '
+      'WHERE LOWER(name_ascii) LIKE LOWER(?) '
+      'OR LOWER(name_local) LIKE LOWER(?) '
+      'OR LOWER(country_code) LIKE LOWER(?) '
+      'ORDER BY population DESC '
+      'LIMIT ?',
+      variables: <Variable<Object>>[
+        Variable.withString(likePattern),
+        Variable.withString(likePattern),
+        Variable.withString(likePattern),
+        Variable.withInt(limit),
+      ],
+      readsFrom: <ResultSetImplementation<dynamic, dynamic>>{worldCities},
+    ).get();
+
+    return fallbackRows.map(_mapWorldCity).toList(growable: false);
   }
 
   /// Finds the nearest offline city to [lat], [lng] using cosine-weighted degree distance.
@@ -580,6 +607,8 @@ class ContentDao extends DatabaseAccessor<ContentDatabase>
   }
 
   static String _sanitizeFtsQuery(String input) {
-    return input.replaceAll(RegExp(r'[^\w\s\u0600-\u06FF]+'), ' ').trim();
+    return input
+        .replaceAll(RegExp(r'[^\p{L}\p{N}\s]+', unicode: true), ' ')
+        .trim();
   }
 }

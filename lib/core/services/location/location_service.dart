@@ -59,17 +59,30 @@ class LocationService {
         );
       }
 
-      final pos = await Geolocator.getCurrentPosition(
-        locationSettings: const LocationSettings(
-          accuracy: LocationAccuracy.low,
-          timeLimit: Duration(seconds: 12),
-        ),
-      );
+      Position? pos;
+      try {
+        pos = await Geolocator.getCurrentPosition(
+          locationSettings: const LocationSettings(
+            accuracy: LocationAccuracy.low,
+            timeLimit: Duration(seconds: 10),
+          ),
+        );
+      } catch (_) {
+        pos = await Geolocator.getLastKnownPosition();
+      }
+      if (pos == null) {
+        return const GpsLocationResult(outcome: GpsDetectOutcome.error);
+      }
 
-      final nearest = await _contentDao.findNearestCity(
-        pos.latitude,
-        pos.longitude,
-      );
+      WorldCity? nearest;
+      try {
+        nearest = await _contentDao.findNearestCity(
+          pos.latitude,
+          pos.longitude,
+        );
+      } catch (_) {
+        nearest = null;
+      }
       final deviceTz = await _safeLocalTimezone();
 
       final label = nearest != null

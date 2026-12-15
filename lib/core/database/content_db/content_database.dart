@@ -36,11 +36,25 @@ part 'content_database.g.dart';
   daos: <Type>[ContentDao],
 )
 class ContentDatabase extends _$ContentDatabase {
-  ContentDatabase._(super.executor);
+  ContentDatabase._(
+    super.executor, {
+    required bool isPrepopulatedReadOnly,
+  }) : _isPrepopulatedReadOnly = isPrepopulatedReadOnly;
+
+  final bool _isPrepopulatedReadOnly;
 
   /// Constructor accepting a custom [QueryExecutor] (used for in-memory unit tests).
   factory ContentDatabase.forTesting(QueryExecutor executor) {
-    return ContentDatabase._(executor);
+    return ContentDatabase._(executor, isPrepopulatedReadOnly: false);
+  }
+
+  /// Opens an already-populated SQLite [dbFile] using the exact same read-only
+  /// [MigrationStrategy] as [ContentDatabase.fromBundledAsset].
+  factory ContentDatabase.forBundledFile(File dbFile) {
+    return ContentDatabase._(
+      NativeDatabase(dbFile),
+      isPrepopulatedReadOnly: true,
+    );
   }
 
   /// Opens the bundled read-only SQLite database, copying/updating it from
@@ -49,6 +63,7 @@ class ContentDatabase extends _$ContentDatabase {
     return ContentDatabase._(
       LazyDatabase(() async {
         final supportDir = await getApplicationSupportDirectory();
+        await supportDir.create(recursive: true);
         final dbPath = p.join(supportDir.path, AppConstants.contentDbFileName);
         final dbFile = File(dbPath);
         final installedVersion =
@@ -74,16 +89,32 @@ class ContentDatabase extends _$ContentDatabase {
           );
         }
 
-        return NativeDatabase(
-          dbFile,
-          setup: (rawDb) {
-            rawDb.execute('PRAGMA query_only = ON;');
-          },
-        );
+        // Open read-write through MigrationStrategy so Drift can verify
+        // schemaVersion without hitting SQLite code 8, then lock read-only in
+        // beforeOpen.
+        return NativeDatabase(dbFile);
       }),
+      isPrepopulatedReadOnly: true,
     );
   }
 
   @override
   int get schemaVersion => 1;
+
+  @override
+  MigrationStrategy get migration => MigrationStrategy(
+        onCreate: (Migrator m) async {
+          if (!_isPrepopulatedReadOnly) {
+            await m.createAll();
+          }
+        },
+        onUpgrade: (Migrator m, int from, int to) async {
+          // Pre-populated corpus upgrades replace the file via contentDbVersion.
+        },
+        beforeOpen: (OpeningDetails details) async {
+          if (_isPrepopulatedReadOnly) {
+            await customStatement('PRAGMA query_only = ON;');
+          }
+        },
+      );
 }

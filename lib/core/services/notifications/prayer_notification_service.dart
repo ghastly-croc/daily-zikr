@@ -231,22 +231,44 @@ class PrayerNotificationService {
       azanBodyBuilder: azanBodyBuilder,
     );
 
+    final androidPlugin = _plugin.resolvePlatformSpecificImplementation<
+        AndroidFlutterLocalNotificationsPlugin>();
+    final canScheduleExact =
+        await androidPlugin?.canScheduleExactNotifications() ?? false;
+    final scheduleMode = canScheduleExact
+        ? AndroidScheduleMode.exactAllowWhileIdle
+        : AndroidScheduleMode.inexactAllowWhileIdle;
+
     for (final alert in plan) {
       final scheduledTz = tz.TZDateTime.from(
         alert.scheduledAt.toUtc(),
         location,
       );
-      await _plugin.zonedSchedule(
-        alert.id,
-        alert.title,
-        alert.body,
-        scheduledTz,
-        _detailsForMode(alert.mode),
-        androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
-        uiLocalNotificationDateInterpretation:
-            UILocalNotificationDateInterpretation.absoluteTime,
-        payload: alert.prayer.storageKey,
-      );
+      try {
+        await _plugin.zonedSchedule(
+          alert.id,
+          alert.title,
+          alert.body,
+          scheduledTz,
+          _detailsForMode(alert.mode),
+          androidScheduleMode: scheduleMode,
+          uiLocalNotificationDateInterpretation:
+              UILocalNotificationDateInterpretation.absoluteTime,
+          payload: alert.prayer.storageKey,
+        );
+      } catch (_) {
+        await _plugin.zonedSchedule(
+          alert.id,
+          alert.title,
+          alert.body,
+          scheduledTz,
+          _detailsForMode(alert.mode),
+          androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+          uiLocalNotificationDateInterpretation:
+              UILocalNotificationDateInterpretation.absoluteTime,
+          payload: alert.prayer.storageKey,
+        );
+      }
     }
     return plan.length;
   }

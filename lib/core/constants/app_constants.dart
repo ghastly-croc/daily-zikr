@@ -3,7 +3,7 @@ abstract final class AppConstants {
   static const String appName = 'Daily Zikr';
 
   /// Current bundled read-only content SQLite schema/data version.
-  static const int contentDbVersion = 4;
+  static const int contentDbVersion = 5;
   static const String contentDbAssetPath =
       'assets/databases/daily_zikr_content.sqlite';
   static const String contentDbFileName = 'daily_zikr_content.sqlite';

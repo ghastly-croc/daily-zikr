@@ -31,19 +31,24 @@ class _HadithLibraryScreenState extends ConsumerState<HadithLibraryScreen> {
 
   Future<void> _loadHadiths(String langCode) async {
     setState(() => _loading = true);
-    final results = await ref
-        .read(contentDatabaseProvider)
-        .contentDao
-        .searchHadithsFts(
-          _searchCtrl.text,
-          langCode: langCode,
-          collectionId: _collectionFilter,
-        );
-    if (!mounted) return;
-    setState(() {
-      _items = results;
-      _loading = false;
-    });
+    try {
+      final results = await ref
+          .read(contentDatabaseProvider)
+          .contentDao
+          .searchHadithsFts(
+            _searchCtrl.text,
+            langCode: langCode,
+            collectionId: _collectionFilter,
+          );
+      if (!mounted) return;
+      setState(() {
+        _items = results;
+        _loading = false;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _loading = false);
+    }
   }
 
   @override

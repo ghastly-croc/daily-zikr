@@ -263,21 +263,29 @@ class PrayerController extends Notifier<void> {
     if (!ref.mounted) return 0;
     final localeCode = ref.read(localeProvider).languageCode;
 
-    await PrayerWidgetBridge.syncFromSettings(
-      settings: settings,
-      localeCode: localeCode,
-      hijriOffsetDays: prefs.hijriOffsetDays,
-      prayerLabelBuilder: (PrayerId p) => localizedPrayerName(l10n, p),
-    );
+    try {
+      await PrayerWidgetBridge.syncFromSettings(
+        settings: settings,
+        localeCode: localeCode,
+        hijriOffsetDays: prefs.hijriOffsetDays,
+        prayerLabelBuilder: (PrayerId p) => localizedPrayerName(l10n, p),
+      );
+    } catch (_) {}
     if (!ref.mounted) return 0;
 
-    return ref.read(prayerNotificationServiceProvider).rescheduleFromSettings(
-          settings: settings,
-          prayerLabelBuilder: (PrayerId p) => localizedPrayerName(l10n, p),
-          preReminderBodyBuilder: (String name, int mins) =>
-              '$name · ${l10n.notifyPreReminderMinutes(mins)}',
-          azanBodyBuilder: (String name) => name,
-        );
+    try {
+      return await ref
+          .read(prayerNotificationServiceProvider)
+          .rescheduleFromSettings(
+            settings: settings,
+            prayerLabelBuilder: (PrayerId p) => localizedPrayerName(l10n, p),
+            preReminderBodyBuilder: (String name, int mins) =>
+                '$name · ${l10n.notifyPreReminderMinutes(mins)}',
+            azanBodyBuilder: (String name) => name,
+          );
+    } catch (_) {
+      return 0;
+    }
   }
 
   Future<void> logPrayerStatus({

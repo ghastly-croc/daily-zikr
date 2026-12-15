@@ -27,7 +27,7 @@ from learn_seed import LEARN_LESSONS
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 CACHE_DIR = pathlib.Path(__file__).resolve().parent / "cache"
 OUT_DB = ROOT / "assets" / "databases" / "daily_zikr_content.sqlite"
-CONTENT_VERSION = "4"
+CONTENT_VERSION = "5"
 
 # (id, name_ar, name_translit, revelation_type, ayah_count, start_page)
 SURAHS: list[tuple[int, str, str, str, int, int]] = [
@@ -234,6 +234,7 @@ def create_schema(conn: sqlite3.Connection) -> None:
     conn.executescript(
         """
         PRAGMA foreign_keys = ON;
+        PRAGMA user_version = 1;
 
         CREATE TABLE schema_meta (
             key TEXT PRIMARY KEY NOT NULL,

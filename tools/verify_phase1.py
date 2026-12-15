@@ -54,6 +54,10 @@ def check_sqlite() -> None:
     try:
         integrity = conn.execute("PRAGMA integrity_check").fetchone()[0]
         assert integrity == "ok", f"SQLite integrity check failed: {integrity}"
+        user_version = conn.execute("PRAGMA user_version").fetchone()[0]
+        assert user_version == 1, (
+            f"Expected PRAGMA user_version == 1 for Drift read-only opening, got {user_version}"
+        )
         surahs = conn.execute("SELECT COUNT(*) FROM surahs").fetchone()[0]
         assert surahs == 114, f"Expected 114 surahs, got {surahs}"
         ayah_sum = conn.execute("SELECT SUM(ayah_count) FROM surahs").fetchone()[0]

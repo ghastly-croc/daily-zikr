@@ -43,7 +43,10 @@ class _CitySearchSheetState extends ConsumerState<_CitySearchSheet> {
   }
 
   Future<void> _runSearch(String query) async {
-    setState(() => _loadingCities = true);
+    setState(() {
+      _loadingCities = true;
+      _errorMessage = null;
+    });
     try {
       final matches =
           await ref.read(locationServiceProvider).searchCities(query);
@@ -52,9 +55,12 @@ class _CitySearchSheetState extends ConsumerState<_CitySearchSheet> {
         _results = matches;
         _loadingCities = false;
       });
-    } catch (_) {
+    } catch (err) {
       if (!mounted) return;
-      setState(() => _loadingCities = false);
+      setState(() {
+        _loadingCities = false;
+        _errorMessage = err.toString();
+      });
     }
   }
 
@@ -150,7 +156,7 @@ class _CitySearchSheetState extends ConsumerState<_CitySearchSheet> {
                     : ListView.separated(
                         itemCount: _results.length,
                         separatorBuilder: (_, __) => const SizedBox(height: 8),
-                        itemBuilder: (BuildContext context, int index) {
+                        itemBuilder: (BuildContext itemContext, int index) {
                           final city = _results[index];
                           return CalmCard(
                             onTap: () async {
