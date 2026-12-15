@@ -104,9 +104,11 @@ void main() {
       expect(snaps.length, 1);
       expect(snaps.first.zakatDue, closeTo(250.0, 0.01));
     } finally {
-      debugPrint('[ZAKAT] 9 finally unmount');
+      debugPrint('[ZAKAT] 9a finally unmount');
       await tester.pumpWidget(const SizedBox.shrink());
+      debugPrint('[ZAKAT] 9b after pumpWidget');
       await tester.pump();
+      debugPrint('[ZAKAT] 9c after pump');
       await userDb.close();
       debugPrint('[ZAKAT] 10 finally closed');
     }

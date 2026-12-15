@@ -72,7 +72,12 @@ jobs:
         run: |
           flutter analyze --no-fatal-infos
           flutter test test/unit --reporter expanded --timeout 30s
-          timeout 120s flutter test test/widget --concurrency=1 --reporter expanded --timeout 20s
+          FAILED=0
+          for f in test/widget/*.dart; do
+            echo "=== Running $f ==="
+            timeout 45s flutter test "$f" --reporter expanded --timeout 15s || FAILED=1
+          done
+          exit "$FAILED"
 
       - name: Build Android APK
         env:
