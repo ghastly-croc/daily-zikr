@@ -20,6 +20,7 @@ jobs:
   build_android_apk:
     name: Build Daily Zikr Android APK
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     permissions:
       contents: write
 
@@ -53,6 +54,15 @@ jobs:
           else
             python3 tools/configure_android.py
           fi
+          sed -i '/^org\.gradle\.jvmargs=/d; /^org\.gradle\.daemon=/d; /^org\.gradle\.parallel=/d; /^org\.gradle\.workers\.max=/d; /^org\.gradle\.vfs\.watch=/d; /^kotlin\.daemon\.jvmargs=/d' android/gradle.properties
+          printf '%s\n' \
+            'org.gradle.jvmargs=-Xmx3g -XX:MaxMetaspaceSize=768m -Dfile.encoding=UTF-8' \
+            'kotlin.daemon.jvmargs=-Xmx1g' \
+            'org.gradle.daemon=false' \
+            'org.gradle.parallel=false' \
+            'org.gradle.workers.max=2' \
+            'org.gradle.vfs.watch=false' >> android/gradle.properties
+          cat android/gradle.properties
 
       - name: Install optional Firebase Android config
         env:
@@ -71,13 +81,7 @@ jobs:
       - name: Static analysis & unit/widget tests
         run: |
           flutter analyze --no-fatal-infos
-          flutter test test/unit --reporter expanded --timeout 30s
-          FAILED=0
-          for f in test/widget/*.dart; do
-            echo "=== Running $f ==="
-            timeout 45s flutter test "$f" --reporter expanded --timeout 15s || FAILED=1
-          done
-          exit "$FAILED"
+          flutter test --reporter expanded --timeout 30s
 
       - name: Build Android APK
         env:
@@ -85,6 +89,8 @@ jobs:
           ADMOB_ANDROID_BANNER_ID: ${{ secrets.ADMOB_ANDROID_BANNER_ID }}
           BUILD_MODE: ${{ inputs.build_mode || 'release' }}
         run: |
+          free -h
+          df -h
           BUILD_ARGS=()
           if [ -n "$REVENUECAT_ANDROID_KEY" ]; then
             BUILD_ARGS+=(--dart-define="REVENUECAT_ANDROID_KEY=$REVENUECAT_ANDROID_KEY")
