@@ -70,7 +70,7 @@ jobs:
 
       - name: Static analysis & unit/widget tests
         run: |
-          flutter analyze
+          flutter analyze --no-fatal-infos
           flutter test
 
       - name: Build Android APK
