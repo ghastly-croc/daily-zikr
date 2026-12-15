@@ -20,6 +20,8 @@ jobs:
   build_android_apk:
     name: Build Daily Zikr Android APK
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
 
     steps:
       - name: Checkout repository
@@ -92,3 +94,17 @@ jobs:
           name: daily-zikr-android-apk
           path: build/app/outputs/flutter-apk/*.apk
           retention-days: 30
+
+      - name: Publish APK to GitHub Releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BUILD_MODE: ${{ inputs.build_mode || 'release' }}
+        run: |
+          APK_SRC="build/app/outputs/flutter-apk/app-${BUILD_MODE}.apk"
+          APK_OUT="build/app/outputs/flutter-apk/daily-zikr-${BUILD_MODE}.apk"
+          cp "$APK_SRC" "$APK_OUT"
+          TAG="v1.0.0-build.${GITHUB_RUN_NUMBER}"
+          gh release create "$TAG" "$APK_OUT" \
+            --title "Daily Zikr ${BUILD_MODE} APK (Build #${GITHUB_RUN_NUMBER})" \
+            --notes "Automated Android APK build from commit ${GITHUB_SHA}." \
+            --latest

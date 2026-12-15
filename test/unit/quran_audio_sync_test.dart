@@ -1,4 +1,4 @@
-import 'package:daily_zikr/core/database/content_db/content_tables.dart';
+import 'package:daily_zikr/core/database/content_db/content_database.dart';
 import 'package:daily_zikr/core/services/audio/quran_audio_handler.dart';
 import 'package:daily_zikr/features/quran/domain/quran_models.dart';
 import 'package:flutter_test/flutter_test.dart';

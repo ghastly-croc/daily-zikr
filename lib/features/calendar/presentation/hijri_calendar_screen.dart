@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hijri/hijri_calendar.dart';
 import 'package:intl/intl.dart';
-import '../../../core/constants/app_constants.dart';
 import '../../../core/database/user_db/user_database.dart';
 import '../../../core_imports.dart';
 import '../../quran/presentation/quran_providers.dart';

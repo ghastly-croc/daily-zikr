@@ -1,4 +1,4 @@
-import 'package:daily_zikr/core/database/content_db/content_tables.dart';
+import 'package:daily_zikr/core/database/content_db/content_database.dart';
 import 'package:daily_zikr/core/database/database_providers.dart';
 import 'package:daily_zikr/core/database/user_db/user_database.dart';
 import 'package:daily_zikr/core/l10n/app_localizations.dart';
@@ -12,6 +12,7 @@ import 'package:daily_zikr/features/tasbeeh/presentation/tasbeeh_screen.dart';
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';

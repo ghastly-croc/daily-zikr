@@ -1,7 +1,7 @@
 import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:geolocator/geolocator.dart';
 import '../../database/content_db/content_dao.dart';
-import '../../database/content_db/content_tables.dart' show WorldCity;
+import '../../database/content_db/content_database.dart' show WorldCity;
 import '../../../features/prayer/domain/prayer_models.dart';
 
 enum GpsDetectOutcome {

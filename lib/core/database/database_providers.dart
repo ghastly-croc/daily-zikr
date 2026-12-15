@@ -2,7 +2,6 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/preferences_provider.dart';
 import 'content_db/content_database.dart';
-import 'content_db/content_tables.dart' show Surah;
 import 'user_db/user_database.dart';
 
 /// Singleton provider for the strictly private local [UserDatabase].

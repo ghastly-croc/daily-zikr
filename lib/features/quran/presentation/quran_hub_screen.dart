@@ -2,7 +2,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import '../../../core/database/content_db/content_tables.dart' show Surah;
+import '../../../core/database/content_db/content_database.dart' show Surah;
 import '../../../core_imports.dart';
 import '../../khatam/domain/khatam_pacing_service.dart';
 import '../domain/quran_models.dart';

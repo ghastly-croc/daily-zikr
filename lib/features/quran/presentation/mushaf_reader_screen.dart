@@ -3,7 +3,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/constants/app_constants.dart';
-import '../../../core/database/content_db/content_tables.dart';
+import '../../../core/database/content_db/content_database.dart';
 import '../../../core/database/user_db/user_database.dart';
 import '../../../core/services/audio/quran_audio_handler.dart';
 import '../../../core/services/audio/quran_download_service.dart';

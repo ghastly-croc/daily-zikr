@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import '../../../core/database/content_db/content_tables.dart';
+import '../../../core/database/content_db/content_database.dart';
 
 /// Dua / Adhkar record paired with its localized title, translation, and virtue.
 @immutable

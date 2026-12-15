@@ -350,7 +350,8 @@ class _PrivacyScreenState extends ConsumerState<PrivacyScreen> {
         await ref.read(plusEntitlementProvider.notifier).syncUserIdentity(uid);
         if (mounted) setState(() {});
       } else {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(err)));
+        ScaffoldMessenger.of(this.context)
+            .showSnackBar(SnackBar(content: Text(err)));
       }
     }
   }

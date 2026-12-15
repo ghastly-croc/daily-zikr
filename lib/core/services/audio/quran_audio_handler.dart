@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:audio_service/audio_service.dart';
 import 'package:flutter/foundation.dart';
 import 'package:just_audio/just_audio.dart';
-import '../../database/content_db/content_tables.dart';
+import '../../database/content_db/content_database.dart';
 
 /// Immutable UI snapshot of active Qur'an recitation and synced ayah.
 @immutable

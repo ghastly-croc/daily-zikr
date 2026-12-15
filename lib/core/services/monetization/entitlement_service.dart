@@ -100,9 +100,9 @@ class PlusEntitlementNotifier extends Notifier<PlusEntitlementState> {
   Future<bool> purchasePackage(Package pkg) async {
     state = state.copyWith(isBusy: true, clearError: true);
     try {
-      final info = await Purchases.purchasePackage(pkg);
+      final result = await Purchases.purchase(PurchaseParams.package(pkg));
       if (!ref.mounted) return false;
-      _applyCustomerInfo(info);
+      _applyCustomerInfo(result.customerInfo);
       state = state.copyWith(isBusy: false);
       return state.isPlus;
     } on PlatformException catch (e) {

@@ -89,7 +89,7 @@ class _TasbeehScreenState extends ConsumerState<TasbeehScreen> {
             startedAtMs: _sessionStartedAtMs,
           );
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
+        ScaffoldMessenger.of(this.context).showSnackBar(
           SnackBar(content: Text(l10n.tasbeehSessionSaved)),
         );
       }

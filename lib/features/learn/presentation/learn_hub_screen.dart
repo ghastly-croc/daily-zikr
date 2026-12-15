@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../../core/database/content_db/content_tables.dart';
+import '../../../core/database/content_db/content_database.dart';
 import '../../../core/database/user_db/user_database.dart';
 import '../../../core_imports.dart';
 import '../domain/learn_models.dart';

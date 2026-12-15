@@ -1,5 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../../core/database/content_db/content_tables.dart';
+import '../../../core/database/content_db/content_database.dart';
 import '../../../core/database/database_providers.dart';
 import '../../../core/database/user_db/user_database.dart';
 import '../../prayer/data/prayer_calculation_service.dart';

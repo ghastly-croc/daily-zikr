@@ -2,7 +2,7 @@ import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
-import '../../database/content_db/content_tables.dart';
+import '../../database/content_db/content_database.dart';
 import '../../database/user_db/user_dao.dart';
 
 /// Downloads & caches full Surah MP3 files for offline Qur'an recitation.

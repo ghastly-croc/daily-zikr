@@ -2,7 +2,7 @@ import 'dart:async';
 import 'package:drift/drift.dart' show Value;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:timezone/timezone.dart' as tz;
-import '../../../core/database/content_db/content_tables.dart' show WorldCity;
+import '../../../core/database/content_db/content_database.dart' show WorldCity;
 import '../../../core/database/database_providers.dart';
 import '../../../core/database/user_db/user_dao.dart';
 import '../../../core/database/user_db/user_database.dart';
